@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peta Persebaran Destinasi Wisata per Provinsi</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Peta Persebaran Destinasi Wisata dan Jumlah Wisatawan per Provinsi</h1>
+    <p>Sumber: Dataset GeoJSON Wisata (GADM)</p>
+  </header>
+
+  <main class="app">
+    <div class="mapwrap">
+      <div id="map"></div>
+      <div id="legend" class="legend"></div>
+
+      <!-- Panel Kontrol Mengambang di Atas Peta -->
+      <aside class="panel-bottom">
+        <div class="panel-section panel-metrik">
+          <h2>Warnai peta berdasarkan</h2>
+          <select id="metrik"></select>
+        </div>
+
+        <div class="panel-section panel-manual">
+          <h2>Filter Manual</h2>
+          <div class="manual-inputs">
+            <label>Nama provinsi
+              <select id="f-nama">
+                <option value="">Semua Provinsi</option>
+              </select>
+            </label>
+            <label>Nama Pulau
+              <select id="f-pulau">
+                <option value="">Semua Pulau</option>
+              </select>
+            </label>
+            <label>Minimal Jumlah Wisata.
+              <input id="f-wisata" type="number" min="0" step="1" placeholder="Isi Nilainya">
+            </label>
+            <label>Minimal Jumlah Wisatawan.
+              <input id="f-wisatawan" type="number" min="0" step="1000" placeholder="Isi Nilainya">
+            </label>
+          </div>
+        </div>
+
+        <div class="panel-section panel-stats">
+          <h2>Ringkasan</h2>
+          <div class="stats">
+            <div><strong id="s-n">-</strong><span>provinsi cocok</span></div>
+            <div><strong id="s-wisata">-</strong><span>total wisata</span></div>
+            <div><strong id="s-wisatawan">-</strong><span>total wisatawan</span></div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
